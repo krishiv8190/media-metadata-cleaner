@@ -1,13 +1,34 @@
 # Media Metadata Cleaner
 
 [![Tests](https://github.com/krishiv8190/media-metadata-cleaner/actions/workflows/tests.yml/badge.svg)](https://github.com/krishiv8190/media-metadata-cleaner/actions/workflows/tests.yml)
+[![Latest Release](https://img.shields.io/github/v/release/krishiv8190/media-metadata-cleaner)](https://github.com/krishiv8190/media-metadata-cleaner/releases)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A lightweight Python CLI tool for removing common metadata from photos and videos using **ExifTool** and **FFmpeg**.
 
 The original files are never modified. Cleaned files are written to a separate output directory while preserving the original folder structure.
 
-> Built with privacy in mind. Useful for preparing photos and videos for sharing, publishing, or archiving.
+> 🔒 Built with privacy in mind. Useful for preparing photos and videos for sharing, publishing, or archiving.
+
+## How It Works
+
+```text
+                 INPUT
+                   │
+                   ▼
+        ┌─────────────────────┐
+        │  Media Metadata     │
+        │      Cleaner        │
+        │                     │
+        │  ExifTool + FFmpeg  │
+        └──────────┬──────────┘
+                   │
+                   ▼
+                 OUTPUT
+
+        Original files untouched
+        Folder structure preserved
+```
 
 ## Features
 
@@ -116,8 +137,8 @@ Add the folders containing the executables to your Windows `PATH`.
 For example:
 
 ```text
-C:\Users\krishiv8190\Downloads\exiftool-13.59_64
-C:\Users\krishiv8190\Downloads\ffmpeg-master-latest-win64-gpl\bin
+C:\Users\avinp\Downloads\exiftool-13.59_64
+C:\Users\avinp\Downloads\ffmpeg-master-latest-win64-gpl\bin
 ```
 
 After adding them to `PATH`, open a **new Command Prompt** and verify:
@@ -145,26 +166,26 @@ You can also provide the exact paths to ExifTool and FFmpeg.
 For example, if your files are located at:
 
 ```text
-C:\Users\krishiv8190\Downloads\exiftool-13.59_64\exiftool.exe
+C:\Users\avinp\Downloads\exiftool-13.59_64\exiftool.exe
 
-C:\Users\krishiv8190\Downloads\ffmpeg-master-latest-win64-gpl\bin\ffmpeg.exe
+C:\Users\avinp\Downloads\ffmpeg-master-latest-win64-gpl\bin\ffmpeg.exe
 ```
 
 run:
 
 ```cmd
-python remove_metadata.py ./media ./output --exiftool "C:\Users\krishiv8190\Downloads\exiftool-13.59_64\exiftool.exe" --ffmpeg "C:\Users\krishiv8190\Downloads\ffmpeg-master-latest-win64-gpl\bin\ffmpeg.exe"
+python remove_metadata.py ./media ./output --exiftool "C:\Users\avinp\Downloads\exiftool-13.59_64\exiftool.exe" --ffmpeg "C:\Users\avinp\Downloads\ffmpeg-master-latest-win64-gpl\bin\ffmpeg.exe"
 ```
 
-> **Note:** The `krishiv8190` paths above are only an example. Replace them with the actual location of ExifTool and FFmpeg on your computer.
+> **Note:** The `avinp` paths above are only examples. Replace them with the actual location of ExifTool and FFmpeg on your computer.
 
-For example, if your ExifTool is installed somewhere else, use:
+For example:
 
 ```cmd
 --exiftool "C:\path\to\exiftool.exe"
 ```
 
-And if FFmpeg is installed somewhere else:
+and:
 
 ```cmd
 --ffmpeg "C:\path\to\ffmpeg.exe"
@@ -195,7 +216,7 @@ Found 3 media file(s).
 Dry run complete. 3 file(s) would be processed.
 ```
 
-This is useful for checking what the tool is going to process before actually modifying or creating anything.
+This is useful for checking what the tool is going to process before actually creating cleaned files.
 
 ---
 
@@ -269,27 +290,6 @@ The original `media/` directory remains untouched.
 
 ---
 
-## How It Works
-
-### Photos
-
-ExifTool is used to remove common metadata from photos while preserving the ICC color profile.
-
-The cleaned photo is written to the output directory instead of modifying the source file.
-
-### Videos
-
-FFmpeg is used to:
-
-- Remove container metadata
-- Remove chapters
-- Preserve all streams
-- Copy streams without re-encoding
-
-Because the video streams are copied rather than re-encoded, the tool avoids unnecessary quality loss and processing time.
-
----
-
 ## Safety Features
 
 The tool is designed to avoid accidentally modifying or destroying the original media.
@@ -315,6 +315,27 @@ If a cleaned file already exists in the output directory, it is skipped instead 
 ### Failed files are cleaned up
 
 If ExifTool or FFmpeg fails while processing a file, the script attempts to remove any partially-created output file.
+
+---
+
+## How It Works
+
+### Photos
+
+ExifTool is used to remove common metadata from photos while preserving the ICC color profile.
+
+The cleaned photo is written to the output directory instead of modifying the source file.
+
+### Videos
+
+FFmpeg is used to:
+
+- Remove container metadata
+- Remove chapters
+- Preserve all streams
+- Copy streams without re-encoding
+
+Because the video streams are copied rather than re-encoded, the tool avoids unnecessary quality loss and processing time.
 
 ---
 
